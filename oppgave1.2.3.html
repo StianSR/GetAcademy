@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="no">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Hilsen-knapp</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 32px;
+            background: #f0f4f8;
+        }
+
+        input,
+        button {
+            font-size: 18px;
+            padding: 10px 16px;
+            margin: 6px;
+        }
+
+        #output {
+            font-size: 26px;
+            margin-top: 20px;
+            font-weight: bold;
+            color: #005f99;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Si hei!</h1>
+    <input id="navnInput" type="text" placeholder="Skriv navn her" />
+    
+    <button onclick="visHilsen ()">Hils!</button>
+
+    <div id="output"></div>
+
+
+
+    <!-- OPPGAVE 3 av 3: Sett sammen alle tre skills -->
+
+    <!-- 1. Legg til et inputfelt der brukeren kan skrive inn navnet sitt -->
+    <!--    id="navnInput", type="text", placeholder="Skriv navn her" -->
+
+    <!-- 2. Legg til en knapp som kaller funksjonen visHilsen() -->
+
+    <!-- 3. Legg til et avsnitt med id="output" der hilsenen vises -->
+
+    <script>
+
+        // Skriv funksjonen visHilsen() her
+        // Den skal:
+        // 1. Lese verdien fra inputfeltet med getElementById
+        // 2. Vise "Hei, [navn]!" i #output
+
+        // Tips: document.getElementById("navnInput").value;
+
+        function visHilsen() {
+            document.getElementById("output").innerHTML ="Hei "+document.getElementById("navnInput").value;
+        }
+
+    </script>
+
+</body>
+
+</html>

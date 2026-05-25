@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<head>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 32px;
+            background: #f0f4f8;
+        }
+        button {
+            font-size: 18px;
+            padding: 10px 24px;
+            margin: 8px;
+            cursor: pointer;
+        }
+        #output {
+            font-size: 24px;
+            margin-top: 16px;
+            color: #005f99;
+        }
+    </style>
+</head>
+<body>
+
+    <button onclick ="Hei()"></button>
+    <button onclick="flink()"></button>
+    <button onclick="tøm()"></button>
+
+    <div id="output"></div>
+
+
+    <script>
+
+        function Hei() {
+            document.getElementById("output").innerHTML= "Hei fra javascript";
+        }
+
+        function flink () {
+            document.getElementById("output").innerHTML= "Du er flink!"
+        }
+
+        function tøm () {
+            document.getElementById("output").innerHTML= ""
+        }
+
+
+    </script>
+
+    
+    
+</body>

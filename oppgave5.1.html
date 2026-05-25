@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="no">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Rutenett</title>
+    <style>
+      .selected {
+        background-color: yellow;
+      }
+
+      #app {
+        display: grid;
+        grid-template-columns: repeat(8, 100px);
+        grid-template-rows: repeat(8, 100px);
+      }
+
+      #app > div {
+        border: 1px solid lightblue;
+      }
+
+      .dpad {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 5px;
+        margin: 20px 150px;
+        width: 500px;
+      }
+
+      .dpad-middle {
+        display: flex;
+        justify-content: center;
+        gap: 5px;
+      }
+
+      .dpad button {
+        width: 50px;
+        height: 50px;
+        font-size: 24px;
+        background-color: #eee;
+        border: 2px solid #999;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: background-color 0.2s;
+      }
+
+      .dpad button:hover {
+        background-color: #ccc;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div id="app"></div>
+
+    <div class="dpad">
+      <button onclick="moveUp()" class="up">⬆️</button>
+      <div class="dpad-middle">
+        <button onclick="moveLeft()" class="left">⬅️</button>
+        <button onclick="moveDown()" class="down">⬇️</button>
+        <button onclick="moveRight()" class="right">➡️</button>
+      </div>
+    </div>
+
+    <script>
+      // ----- DISSE ER GITT — IKKE ENDRE DEM -----
+
+      const size = 64;
+      const pattern = `<div></div>`;
+      const highlightSquare = `<div class="selected"></div>`;
+      const mainDiv = document.getElementById("app");
+
+      // Tegner brettet på nytt basert på squareIndex
+      function showBoard() {
+        mainDiv.innerHTML = ``;
+        drawPattern(yellowSquareIndex);//endre her
+        mainDiv.innerHTML += highlightSquare;
+        drawPattern((63-yellowSquareIndex));//endre her
+      }
+
+      // Tegner et gitt antall tomme ruter
+      function drawPattern(amount) {
+        mainDiv.innerHTML += pattern.repeat(amount);
+      }
+
+      //Før du skriver kode, les gjennom koden og forstå hva den gjør
+
+      // ----- DIN KODE STARTER HER -----
+
+      // Brettet er 8x8 = 64 ruter.
+      // 0 er øverst til venstre. 63 er nederst til høyre.
+      // Kall showBoard() for å tegne brettet.
+
+      // 1. Lag en variabel yellowSquareIndex som holder posisjonen til den gule ruten.
+
+      let yellowSquareIndex = 0;
+
+      
+
+
+      //Lag disse funksjoner og koble dem til knappene
+      
+      // 2. moveRight()
+      //    Den gule ruten flytter seg én rute til høyre.
+      //    Ved høyre kant skal den hoppe til venstre kant.
+
+      function moveRight () {
+        if (yellowSquareIndex !== 7&& yellowSquareIndex !==15
+         && yellowSquareIndex !== 23 && yellowSquareIndex !== 31
+          && yellowSquareIndex !== 39 && yellowSquareIndex !==47
+           && yellowSquareIndex !==55 && yellowSquareIndex !==63)
+           { yellowSquareIndex++ 
+            
+            showBoard()
+            
+            
+        } else {
+        yellowSquareIndex = yellowSquareIndex -7
+        showBoard ()}
+      }
+
+      // 3. moveLeft()
+      //    Den gule ruten flytter seg én rute til venstre.
+      //    Ved venstre kant skal den hoppe til høyre kant.
+
+      function moveLeft () {
+         if (yellowSquareIndex !== 0 && yellowSquareIndex !==8
+         && yellowSquareIndex !== 16 && yellowSquareIndex !== 24
+          && yellowSquareIndex !== 32 && yellowSquareIndex !==40
+           && yellowSquareIndex !==48 && yellowSquareIndex !==56){
+            yellowSquareIndex--
+            showBoard()
+
+        } else {
+        yellowSquareIndex = yellowSquareIndex +7
+        showBoard ()}
+      }
+
+      // 4. moveDown()
+      //    Den gule ruten flytter seg én rad ned.
+      //    Ved nederste rad skal den hoppe til øverste rad.
+
+      function moveDown() {
+        if (yellowSquareIndex !== 56 && yellowSquareIndex !==57
+         && yellowSquareIndex !== 58 && yellowSquareIndex !== 59
+          && yellowSquareIndex !== 60 && yellowSquareIndex !==61
+           && yellowSquareIndex !==62 && yellowSquareIndex !==63) {
+            yellowSquareIndex = yellowSquareIndex +8
+            showBoard()
+        } else {
+        yellowSquareIndex = yellowSquareIndex -56
+        showBoard ()}
+      }
+
+      // 5. moveUp()
+      //    Den gule ruten flytter seg én rad opp.
+      //    Ved øverste rad skal den hoppe til nederste rad.
+
+      function moveUp () {
+         if (yellowSquareIndex !== 0 && yellowSquareIndex !==1
+         && yellowSquareIndex !== 2 && yellowSquareIndex !== 3
+          && yellowSquareIndex !== 4 && yellowSquareIndex !==5
+           && yellowSquareIndex !==6 && yellowSquareIndex !==7) {
+            yellowSquareIndex = yellowSquareIndex -8
+            showBoard()
+           } else {
+        yellowSquareIndex = yellowSquareIndex +56
+        showBoard ()}
+        
+      }
+
+      // BONUS:
+      // Vis hvilken rad og kolonne den gule ruten er på.
+      // Tips: rad = Math.floor(squareIndex / 8) + 1
+      //       kolonne = (squareIndex % 8) + 1
+
+      showBoard();
+      
+      
+    </script>
+  </body>
+</html>
